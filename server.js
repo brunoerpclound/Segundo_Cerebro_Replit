@@ -1,7 +1,7 @@
 import { companyCount, manageLicensing, prepareLicensing } from "./licensing.js";
 import { saveEnrichment } from "./enrichment.js";
 import { prepareDocumentAI, summaryInputLimit } from "./document-ai.js";
-import { prepareProcessing, startProcessing } from "./processing.js";
+import { prepareProcessing, processScheduledBatch, startProcessing } from "./processing.js";
 import { changeInboxCatalog } from "./inbox.js";
 import { onboarding } from "./activation.js";
 import { monthKey, recordCollection } from "./public/collection.js";
@@ -17,7 +17,8 @@ import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { PGlite } from "@electric-sql/pglite";
 import pg from "pg";
 import path from "node:path";
-if (process.env.SC_REQUIRE_POSTGRES === "1" && !process.env.DATABASE_URL)
+const scheduledProcessing = process.argv[2] === "--process-queue";
+if ((scheduledProcessing || process.env.SC_REQUIRE_POSTGRES === "1") && !process.env.DATABASE_URL)
   throw Error("Configure DATABASE_URL antes de publicar o Segundo Cérebro.");
 const db = process.env.DATABASE_URL
   ? new pg.Pool({ connectionString: process.env.DATABASE_URL })
@@ -73,10 +74,19 @@ await preparePlatform(query);
 await prepareLicensing(query);
 await prepareProcessing(query);
 await prepareDocumentAI(query);
+if (scheduledProcessing) {
+  try {
+    const claimed = await processScheduledBatch(query, transaction);
+    console.log("Tentativas de processamento nesta execução:", claimed);
+  } finally {
+    await db.end();
+  }
+  process.exit(0);
+}
 await prepareMcp(query);
 const documentMcp = createDocumentMcp(query, transaction);
 const activate = await onboarding(query);
-startProcessing(query, transaction);
+if (process.env.SC_PROCESSING_SCHEDULED !== "1") startProcessing(query, transaction);
 http
   .createServer(async (req, res) => {
     const send = (v, status = 200) => {

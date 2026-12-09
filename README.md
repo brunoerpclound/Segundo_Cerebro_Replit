@@ -86,7 +86,19 @@ Com a sessão dessa conta, `POST /api/platform/access` com corpo JSON
 HTTP 403. Esta rota verifica o acesso que será usado pela administração de
 planos e licenças.
 
+## Fila de documentos em Autoscale
+
+No servidor web, defina `SC_PROCESSING_SCHEDULED=1` quando houver um
+agendador ativo. Execute `node server.js --process-queue` no agendador
+com a mesma `DATABASE_URL` de produção e as configurações do OpenRouter.
+O comando processa um lote de até 16 tentativas por execução
+(`SC_PROCESSING_BATCH_SIZE`) e encerra, sem iniciar a API.
+Trabalhos com novas tentativas futuras ficam para outra execução.
+Valide o agendamento com o banco de produção antes de desativar o
+processador contínuo.
+
 ## Conexões MCP
+
 
 Com uma licença ativa que inclua conexões MCP, o responsável pelo espaço
 pode abrir **Configurações → Conexões MCP** e autorizar as empresas e o nível

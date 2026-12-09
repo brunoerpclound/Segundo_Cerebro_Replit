@@ -37,11 +37,14 @@ export async function prepareProcessing(query) {
   await query("ALTER TABLE processing_jobs ADD COLUMN IF NOT EXISTS ai_result jsonb");
 }
 
-export function startProcessing(query, transaction) {
+export function startProcessing(query, transaction, batchSize) {
   const globalLimit = limit("SC_PROCESSING_CONCURRENCY", 4, 32);
   const tenantLimit = limit("SC_PROCESSING_PER_TENANT", Math.min(2, globalLimit), globalLimit);
   let active = 0;
   let claiming = false;
+  const pending = new Set();
+  let claimed = 0;
+  let batchError;
 
   function claim() {
     return transaction(async (tx) => {
@@ -130,21 +133,40 @@ export function startProcessing(query, transaction) {
     if (claiming || active >= globalLimit) return;
     claiming = true;
     try {
-      while (active < globalLimit) {
+      while (active < globalLimit && (batchSize === undefined || claimed < batchSize)) {
         const job = await claim();
         if (!job) break;
         active++;
-        void run(job).catch(() => {
+        claimed++;
+        const task = run(job).catch(error => {
+          if (batchSize !== undefined) batchError ??= error;
           console.warn("Não foi possível registrar a extração. O trabalho será retomado após a reserva expirar.");
-        }).finally(() => { active--; });
+        }).finally(() => { active--; pending.delete(task); });
+        pending.add(task);
       }
-    } catch {
+    } catch (error) {
+      if (batchSize !== undefined) batchError ??= error;
       console.warn("Fila de extração temporariamente indisponível.");
     } finally {
       claiming = false;
     }
   }
+  if (batchSize !== undefined) return (async () => {
+    const deadline = Date.now() + 120_000;
+    while (claimed < batchSize && Date.now() < deadline) {
+      const before = claimed;
+      await tick();
+      await Promise.all(pending);
+      if (batchError) throw batchError;
+      if (claimed === before) break;
+    }
+    return claimed;
+  })();
   setInterval(tick, 1000).unref();
+}
+
+export function processScheduledBatch(query, transaction) {
+  return startProcessing(query, transaction, limit("SC_PROCESSING_BATCH_SIZE", 16, 100));
 }
 
 function extract(source) {
