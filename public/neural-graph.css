@@ -1,0 +1,367 @@
+.neural.graph {
+  --scene: #fff;
+  --scene-depth: #eef7fb;
+  --wire: #237e99;
+  --edge: #086a83;
+  --graph-text: #102d42;
+  --graph-border: #94bdce;
+  --graph-panel: #f8fcfe;
+  --sheet: #78c7dc22;
+  --pulse: #9c5700;
+  position: relative;
+  isolation: isolate;
+  min-height: 460px;
+  height: max(62vh, calc(100dvh - 160px));
+  background: radial-gradient(
+    ellipse at 53% 45%,
+    var(--scene-depth),
+    var(--scene) 76%
+  );
+  border: 1px solid var(--graph-border);
+  color: var(--graph-text);
+}
+.dark .neural {
+  --scene: #071225;
+  --scene-depth: #0a1930;
+  --wire: #3985aa;
+  --edge: #67daee;
+  --graph-text: #edf8ff;
+  --graph-border: #365871;
+  --graph-panel: #0d1d34;
+  --sheet: #2370992b;
+  --pulse: #ffd58a;
+}
+.neural:fullscreen,
+.neural.neural-expanded {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+.neural-expanded {
+  position: fixed !important;
+  inset: 0;
+  z-index: 100;
+}
+.neural-stage,
+.neural-stage > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.neural-stage {
+  cursor: grab;
+  touch-action: none;
+}
+.neural-stage:active {
+  cursor: grabbing;
+}
+.neural-stage canvas {
+  position: absolute;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.neural-stage svg text {
+  fill: var(--graph-text);
+  stroke: none;
+  text-anchor: middle;
+  font:
+    600 11px Inter,
+    system-ui,
+    sans-serif;
+}
+.neural-stage svg text.neural-node-label {
+  paint-order: stroke;
+  stroke: var(--scene);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.neural-ribbon {
+  fill: var(--sheet);
+  stroke: var(--wire);
+  stroke-opacity: 0.47;
+}
+.neural-webgl .neural-ribbon {
+  fill: none;
+}
+.neural-shell,
+.neural-pulse,
+.neural-wires path,
+.neural-input path:not(.file-format-icon *) {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 1;
+}
+.neural-wires path {
+  opacity: 0.47;
+}
+.neural-wires .neural-hot {
+  opacity: 1;
+  stroke: var(--edge);
+  stroke-width: 2;
+  stroke-dasharray: 9 3;
+  animation: neural-flow 1.8s linear infinite;
+}
+.neural-shell {
+  opacity: 0.77;
+}
+.neural-pulse {
+  stroke: var(--pulse);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.2 13;
+  filter: drop-shadow(0 0 4px var(--pulse));
+  animation: neural-flow 7s linear infinite;
+}
+@keyframes neural-flow {
+  to {
+    stroke-dashoffset: -39.6;
+  }
+}
+.neural-stage .neural-hub path {
+  fill: var(--sheet);
+  stroke: var(--edge);
+  stroke-width: 1.4;
+  filter: drop-shadow(0 0 6px var(--edge));
+}
+.neural-hit {
+  cursor: pointer;
+  color: var(--edge);
+  outline: none;
+}
+.neural-hit rect,
+.neural-input rect {
+  fill: var(--graph-panel);
+  stroke: var(--graph-border);
+}
+.neural-file > circle {
+  fill: var(--graph-panel);
+  stroke: var(--wire);
+}
+.neural-hit:is(:hover, :focus-visible, .active) > :is(rect, circle) {
+  stroke: var(--edge);
+  stroke-width: 2.5;
+}
+.neural-stage .file-format-icon {
+  width: 18px;
+  height: 18px;
+}
+.neural-tools,
+.neural-footer {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.neural-tools {
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+.neural-tools > * {
+  pointer-events: auto;
+}
+.neural-tools input[type="search"] {
+  width: min(230px, 45%);
+}
+.neural :is(button, select, input[type="search"], summary) {
+  color: var(--graph-text);
+  background: var(--graph-panel);
+  border: 1px solid var(--graph-border);
+  border-radius: 6px;
+  padding: 6px 9px;
+}
+.neural button:disabled {
+  opacity: 0.5;
+}
+.neural :is(button, select, input, summary):focus-visible {
+  outline: 2px solid var(--edge);
+  outline-offset: 2px;
+}
+.neural-camera {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.neural-camera span {
+  padding: 0 5px;
+  font-size: 0.75rem;
+}
+.neural-filters,
+.neural-results,
+.neural-detail {
+  position: absolute;
+  z-index: 2;
+  background: var(--graph-panel);
+  border: 1px solid var(--graph-border);
+  border-radius: 9px;
+  padding: 12px;
+  overflow: auto;
+}
+.neural-filters {
+  display: grid;
+  gap: 8px;
+  max-height: 70vh;
+}
+.neural-filters label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.neural-results,
+.neural-detail {
+  top: 58px;
+  bottom: 48px;
+  width: min(340px, 90%);
+}
+.neural-results {
+  left: 10px;
+}
+.neural-detail {
+  right: 10px;
+}
+.neural-close {
+  float: right;
+}
+.neural-detail h2 {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.neural-detail p {
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+.neural-preview {
+  white-space: pre-wrap;
+}
+.neural-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  clear: both;
+}
+.neural [data-id]:is(button) {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  margin: 4px 0;
+}
+.neural-footer {
+  left: 10px;
+  bottom: 10px;
+  flex-wrap: wrap;
+  padding: 4px 8px;
+  background: var(--graph-panel);
+  border: 1px solid var(--graph-border);
+  border-radius: 6px;
+  font-size: 0.72rem;
+  pointer-events: none;
+}
+.neural-footer span + span::before {
+  content: "·";
+  padding-right: 6px;
+}
+.neural-paused :is(.neural-pulse, .neural-hot),
+.neural[data-quality="Econômica"] .neural-pulse {
+  animation: none;
+}
+.neural[data-quality="Econômica"] .neural-pulse {
+  opacity: 0;
+}
+.neural[data-quality="Cinematográfica"] .neural-pulse {
+  stroke-width: 3.5;
+  filter: drop-shadow(0 0 6px var(--pulse));
+}
+@media (prefers-reduced-motion: reduce) {
+  .neural :is(.neural-pulse, .neural-hot) {
+    animation: none;
+  }
+}
+@media (max-width: 650px) {
+  .neural.graph {
+    min-height: 500px;
+  }
+  .neural-camera {
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
+  .neural-detail {
+    inset: auto 8px 46px;
+    width: auto;
+    max-height: 45%;
+  }
+  .neural-results {
+    top: 92px;
+    max-height: 55%;
+    bottom: auto;
+  }
+  .neural button,
+  .neural summary {
+    min-height: 36px;
+  }
+}
+.neural-wave {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1.5;
+  stroke-dasharray: 10 90;
+  opacity: 0.35;
+  animation: neural-wave 9s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes neural-wave {
+  from {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  20%,
+  70% {
+    opacity: 0.42;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+.neural-stage {
+  animation: neural-arrival 2.2s ease-out both;
+}
+@keyframes neural-arrival {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.neural-paused :is(.neural-stage, .neural-wave),
+.neural[data-quality="Econômica"] .neural-wave {
+  animation: none;
+}
+.neural-paused .neural-wave,
+.neural[data-quality="Econômica"] .neural-wave {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .neural :is(.neural-stage, .neural-wave) {
+    animation: none;
+  }
+}
+.neural [hidden] {
+  display: none !important;
+}

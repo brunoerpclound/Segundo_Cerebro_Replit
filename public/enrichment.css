@@ -1,0 +1,141 @@
+.workspace-tools,
+.enrichment-trigger,
+.enrichment-heading,
+.enrichment-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.workspace-tools {
+  justify-content: flex-end;
+}
+.workspace .enrichment-trigger {
+  gap: 5px;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  padding-inline: 6px;
+}
+.enrichment-dialog {
+  width: min(800px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(16px, 4vw, 28px);
+  box-shadow: 0 16px 44px #18102438;
+}
+.enrichment-dialog::backdrop {
+  background: #14101b99;
+}
+.enrichment-heading {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.enrichment-heading h2 {
+  max-width: 33ch;
+  font-size: clamp(20px, 4vw, 25px);
+  line-height: 1.2;
+  margin: 0;
+}
+.enrichment-heading button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  min-width: 44px;
+}
+.enrichment-heading i {
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+}
+.enrichment-dialog button {
+  min-height: 44px;
+}
+.enrichment-progress strong {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+.enrichment-progress progress {
+  width: 100%;
+  display: block;
+  accent-color: var(--primary);
+  margin-top: 8px;
+}
+.enrichment-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  align-items: start;
+  gap: 18px;
+  margin-top: 18px;
+}
+.enrichment-body ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.enrichment-body li + li {
+  border-top: 1px solid var(--line);
+}
+.enrichment-body li button {
+  width: 100%;
+  text-align: left;
+  padding: 6px 10px;
+}
+.enrichment-body [aria-current="step"] {
+  background: var(--tint);
+  color: var(--primary);
+}
+.enrichment-body small {
+  display: block;
+  font-weight: 400;
+}
+.enrichment-body form {
+  padding: 16px;
+  margin: 0;
+}
+.enrichment-body form label {
+  margin-top: 0;
+}
+.enrichment-body form small {
+  margin-block: 4px 12px;
+}
+.enrichment-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.enrichment-actions button.primary {
+  margin: 0;
+}
+.enrichment-feedback:empty {
+  display: none;
+}
+.enrichment-dialog :focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+@media (max-width: 767px) {
+  .workspace-tools {
+    min-width: 0;
+    gap: 2px;
+  }
+  .workspace-header:has(.enrichment-trigger) strong {
+    font-size: clamp(14px, 4vw, 20px);
+  }
+  .workspace-header:has(.enrichment-trigger) strong i {
+    width: 26px;
+    height: 26px;
+  }
+}
+@media (max-width: 580px) {
+  .enrichment-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .enrichment-body ul {
+    max-height: 170px;
+    overflow: auto;
+  }
+}

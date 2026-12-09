@@ -1,0 +1,11 @@
+entrypoint = "server.js"
+modules = ["nodejs-22"]
+run = "npx --yes pnpm@11.25.0 install --frozen-lockfile && HOST=0.0.0.0 PORT=4173 node server.js"
+
+[deployment]
+build = "npx --yes pnpm@11.25.0 install --frozen-lockfile"
+run = "HOST=0.0.0.0 PORT=4173 SC_REQUIRE_POSTGRES=1 node server.js"
+
+[[ports]]
+localPort = 4173
+externalPort = 80

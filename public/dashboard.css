@@ -1,0 +1,430 @@
+.dashboard {
+  max-width: 1440px;
+  margin-inline: auto;
+  display: grid;
+  gap: 20px;
+}
+.dashboard :is(h1, h2, p, dl, dd) {
+  margin: 0;
+}
+.dashboard h1 {
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  letter-spacing: -0.04em;
+}
+.dashboard h2 {
+  font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+  letter-spacing: -0.025em;
+}
+.dashboard-heading,
+.dashboard-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dashboard-card,
+.dashboard-metrics {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  min-width: 0;
+}
+.dashboard-card {
+  padding: clamp(14px, 2vw, 24px);
+}
+.dashboard-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+}
+.dashboard-metrics > :is(div, button) {
+  justify-content: flex-start;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 16px);
+  padding: clamp(12px, 2vw, 24px);
+  margin: 0;
+  text-align: left;
+  min-width: 0;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.dashboard-metrics > :nth-child(n + 2) {
+  border-inline-start: 1px solid var(--line);
+}
+.dashboard-metrics button:hover {
+  background: var(--tint);
+}
+.dashboard-metrics button:focus-visible {
+  outline-offset: -4px;
+}
+.dashboard-metrics strong {
+  color: var(--primary);
+  font-size: clamp(1.125rem, 2.8vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.dashboard strong,
+.dashboard dd {
+  font-variant-numeric: tabular-nums;
+}
+.dashboard small {
+  display: block;
+  color: var(--muted);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.dashboard-badge {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--primary);
+  background: var(--tint);
+}
+.dashboard-badge.warning {
+  color: #a82239;
+  background: #fce9ee;
+}
+.dashboard-badge.attention {
+  color: #825500;
+  background: #fcf0d7;
+}
+.dark .dashboard-badge.warning {
+  color: #ffabb8;
+  background: #432431;
+}
+.dark .dashboard-badge.attention {
+  color: #ffd382;
+  background: #41331c;
+}
+.dashboard :is(button, select, summary) {
+  font: inherit;
+  cursor: pointer;
+}
+.dashboard select,
+.dashboard-system summary,
+.dashboard-issue > button,
+.dashboard-issue summary,
+.dashboard-files button,
+.dashboard-card > button,
+.dashboard-system button {
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-height: 44px;
+  font-size: 0.875rem;
+}
+.dashboard-system {
+  position: relative;
+}
+.dashboard-system summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+.dashboard-system summary::after {
+  content: "⌄";
+}
+.dashboard-system > div {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 8px);
+  min-width: 172px;
+  z-index: 2;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  padding: 12px;
+}
+.dashboard-system p {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.dashboard-series > p {
+  color: var(--muted);
+  margin-top: 4px;
+}
+.dashboard-chart {
+  display: block;
+  width: 100%;
+  height: clamp(120px, 24vw, 235px);
+  margin-top: 8px;
+}
+.dashboard-gridline {
+  stroke: var(--line);
+  vector-effect: non-scaling-stroke;
+}
+.dashboard-chart polygon {
+  fill: var(--tint);
+}
+.dashboard-chart polyline,
+.dashboard-chart circle {
+  stroke: var(--primary);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+  fill: var(--bg);
+}
+.dashboard-chart polyline {
+  fill: none;
+}
+.dashboard-months {
+  max-width: 850px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(var(--months), 1fr);
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.dashboard-values summary {
+  width: fit-content;
+  padding-block: 8px;
+  color: var(--primary);
+}
+.dashboard-values dl {
+  max-width: 360px;
+}
+.dashboard-values dl div,
+.dashboard-queue div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.dashboard-lower {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.dashboard-lower h2 {
+  margin-bottom: 10px;
+}
+.dashboard-issue {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.dashboard-issue-heading,
+.dashboard-files li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.dashboard-issue details {
+  display: contents;
+}
+.dashboard-issue summary {
+  grid-column: 2;
+}
+.dashboard-files {
+  grid-column: 1/-1;
+  margin: 0;
+  padding: 0;
+  max-height: 360px;
+  overflow: auto;
+}
+.dashboard-files li {
+  padding: 8px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.dashboard-files li div {
+  flex: 1;
+  min-width: 0;
+}
+.dashboard-files button {
+  flex: none;
+}
+.dashboard-card > button {
+  margin-top: 12px;
+}
+.dashboard-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 26px 0 14px;
+}
+.dashboard-empty p {
+  margin-top: 10px;
+}
+@media (max-width: 767px) {
+  .dashboard,
+  .dashboard-lower {
+    gap: 14px;
+  }
+  .dashboard-lower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dashboard-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dashboard-metrics > :nth-child(3) {
+    border-inline-start: 0;
+  }
+  .dashboard-metrics > :nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .dashboard-metrics .dashboard-badge {
+    width: 28px;
+    height: 32px;
+  }
+  .dashboard-issue {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .dashboard-issue-heading small {
+    display: none;
+  }
+}
+
+.dashboard section {
+  margin: 0;
+}
+.dashboard .dashboard-metrics {
+  padding: 0;
+}
+.dashboard strong {
+  display: inline;
+  letter-spacing: inherit;
+}
+.dashboard-series > p strong,
+.dashboard-files strong {
+  font-size: inherit;
+}
+.dashboard-section-heading select {
+  width: auto;
+  margin: 0;
+}
+.dashboard-plot {
+  position: relative;
+  margin: 8px 0 0 40px;
+}
+.dashboard-chart {
+  display: block;
+  height: clamp(135px, 17vw, 224px);
+  margin: 0;
+}
+.dashboard-axis,
+.dashboard-point,
+.dashboard-months span {
+  position: absolute;
+  white-space: nowrap;
+}
+.dashboard-axis {
+  right: 96%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.dashboard-point {
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  background: var(--paper);
+  transform: translate(-50%, -50%);
+}
+.dashboard-point span {
+  white-space: nowrap;
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.dashboard-months {
+  display: block;
+  position: relative;
+  height: 22px;
+  max-width: none;
+  margin: 0 0 0 40px;
+}
+.dashboard-months span {
+  transform: translateX(-50%);
+}
+.dashboard-empty .dashboard-badge {
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+}
+.dashboard-empty p {
+  color: var(--ink);
+  font-weight: 600;
+}
+.dashboard-issue {
+  align-items: center;
+}
+.dashboard-issue-heading strong {
+  color: var(--ink);
+  font-size: 1.125rem;
+}
+.dashboard-menu {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .dashboard-workspace .workspace-header {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .dashboard-workspace .workspace-header nav {
+    display: none;
+  }
+  .dashboard-workspace
+    .workspace-header:has(.dashboard-menu[aria-expanded="true"])
+    nav {
+    display: flex;
+  }
+  .dashboard-workspace .dashboard-menu {
+    display: flex;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0;
+  }
+  .dashboard-metrics > :is(div, button) {
+    padding: 12px 8px;
+  }
+  .dashboard-metrics small {
+    font-size: 0.75rem;
+    overflow-wrap: normal;
+  }
+  .dashboard-badge {
+    width: 32px;
+    height: 32px;
+  }
+  .dashboard-section-heading {
+    gap: 6px;
+  }
+  .dashboard-section-heading select {
+    font-size: 0.75rem;
+    padding-inline: 6px;
+  }
+  .dashboard-section-heading h2 {
+    font-size: 1rem;
+  }
+  .dashboard-plot,
+  .dashboard-months {
+    margin-left: 30px;
+  }
+  .dashboard-axis {
+    font-size: 0.65rem;
+  }
+  .dashboard-months {
+    font-size: 0.7rem;
+  }
+}

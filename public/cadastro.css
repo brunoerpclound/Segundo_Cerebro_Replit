@@ -1,0 +1,214 @@
+@font-face {
+  font-family: Inter;
+  src: url(/inter-latin-wght-normal.woff2);
+  font-weight: 100 900;
+}
+body {
+  --surface: #fff;
+  --canvas: #faf9fc;
+  --ink: #15151a;
+  --muted: #555b68;
+  --border: #d9dde5;
+  --accent: #5e35b1;
+  --focus: #5e35b1;
+  --selection: #f3edff;
+  background: var(--canvas);
+  color: var(--ink);
+  font:
+    16px/1.5 Inter,
+    system-ui,
+    sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    color-scheme: dark;
+    --surface: #1b1c22;
+    --canvas: #111216;
+    --ink: #f7f7fa;
+    --muted: #bec1cb;
+    --border: #535461;
+    --focus: #d8b4fe;
+    --selection: #30213f;
+  }
+}
+.signup {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: clamp(24px, 8vh, 84px) 16px 32px;
+  gap: 16px;
+}
+.signup a {
+  color: var(--focus);
+}
+.signup .wordmark {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.wordmark img {
+  width: 24px;
+  filter: invert(31%) sepia(44%) saturate(1938%) hue-rotate(239deg);
+}
+.signup-card {
+  width: min(100%, 480px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px #17102210;
+}
+.steps {
+  margin: 0;
+  padding: 20px 12px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  list-style: none;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  font-size: clamp(11px, 3vw, 13px);
+  color: var(--muted);
+}
+.steps li {
+  position: relative;
+  isolation: isolate;
+}
+.steps li + li::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  right: 50%;
+  width: 100%;
+  border-top: 1px solid var(--border);
+  z-index: -1;
+}
+.steps span {
+  margin: 0 auto 5px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+}
+.steps [aria-current] {
+  color: var(--focus);
+  font-weight: 700;
+}
+.steps [aria-current] span {
+  border: 2px solid var(--focus);
+}
+.steps .done span {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.signup form {
+  display: block;
+  padding: 24px;
+  min-width: 0;
+}
+.signup h1 {
+  font-size: clamp(23px, 5vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+.signup p {
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+.signup button,
+.signup .button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.signup .primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.signup .wide {
+  width: 100%;
+  margin-bottom: 10px;
+}
+.signup input:not([type="checkbox"], [type="radio"]) {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 4px 0 12px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+.signup .choice,
+.signup .consent {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 10px 0;
+}
+.signup .choice {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.signup .choice:has(:checked) {
+  background: var(--selection);
+  border-color: var(--focus);
+}
+.signup input[type="radio"],
+.signup input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--accent);
+  margin: 0;
+}
+.signup small {
+  display: block;
+  color: var(--muted);
+}
+.signup footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.signup footer button:last-child {
+  margin-left: auto;
+}
+.signup :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.signup [role="alert"]:empty {
+  display: none;
+}
+.signup [role="alert"] {
+  margin-top: 12px;
+  color: var(--ink);
+}
+.signup dd {
+  margin: 0 0 7px;
+  overflow-wrap: anywhere;
+}
+.signup dt {
+  font-weight: 600;
+}
+.signup details {
+  margin-top: 12px;
+}
